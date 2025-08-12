@@ -1,0 +1,372 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+body {
+  font-family: 'Orbitron', sans-serif;
+}
+
+.font-orbitron {
+  font-family: 'Orbitron', sans-serif;
+}
+
+.glow-text {
+  text-shadow: 0 0 5px #0ff, 0 0 10px #0ff;
+}
+
+.login-container {
+  font-family: 'Orbitron', sans-serif;
+  height: 100vh;
+  background: #000;
+  color: #0ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-card {
+  position: relative;
+  width: 360px;
+  padding: 2rem;
+  background: rgba(0, 255, 255, 0.05);
+  border: 1px solid #0ff5;
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  z-index: 2;
+  box-shadow: 0 0 15px #0ff5;
+}
+
+.login-card.glow-easter {
+  box-shadow: 0 0 50px #f0f, 0 0 100px #0ff;
+  border-color: #f0f;
+}
+
+.login-title {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.6rem;
+  color: #0ff;
+  text-shadow: 0 0 5px #0ff;
+}
+
+.login-input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 1rem;
+  background: #000;
+  border: 1px solid #0ff3;
+  border-radius: 8px;
+  color: #0ff;
+  transition: border 0.2s ease;
+}
+
+.login-input:focus {
+  outline: none;
+  border-color: #0ff;
+}
+
+.glitch {
+  animation: glitch 0.3s linear infinite;
+}
+
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(2px, -2px); }
+  60% { transform: translate(-1px, 1px); }
+  80% { transform: translate(1px, -1px); }
+  100% { transform: translate(0); }
+}
+
+.liquid-btn-wrapper {
+  position: relative;
+  height: 45px;
+  background: transparent;
+  border: 1px solid #0ff;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  text-align: center;
+  line-height: 45px;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  color: #0ff;
+  z-index: 3;
+}
+
+.liquid {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  background: #0ff8;
+  z-index: -1;
+  transition: height 0.3s ease-in-out;
+}
+
+#particles-bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: url('/particles.gif');
+  background-size: cover;
+  opacity: 0.05;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.glitch {
+  animation: glitchEffect 0.3s infinite alternate;
+}
+
+@keyframes glitchEffect {
+  0% {
+    transform: translateX(1px) rotate(0.5deg);
+    color: red;
+  }
+  100% {
+    transform: translateX(-1px) rotate(-0.5deg);
+    color: white;
+  }
+}
+
+.login-frame::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: repeating-linear-gradient(135deg, #00ff9f 0, #00ff9f 2px, transparent 2px, transparent 4px);
+  z-index: -1;
+  animation: border-glow 2s linear infinite;
+}
+
+@keyframes border-glow {
+  0% {
+    filter: hue-rotate(0deg);
+  }
+  100% {
+    filter: hue-rotate(360deg);
+  }
+}
+@import "tailwindcss";
+@import "@fontsource/orbitron/500.css";
+
+
+/* ------------- GLOBAL ANIMATIONS & EFFECTS ------------- */
+
+/* ⭐ Twinkling stars for bg (optional use) */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+
+/* 🌊 Floating particles animation */
+@keyframes float {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(-50px) scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100px) scale(1);
+    opacity: 0;
+  }
+}
+
+/* 💥 Glitch Effects */
+@keyframes glitchTop {
+  0% { clip-path: inset(0 0 85% 0); }
+  50% { clip-path: inset(25% 0 55% 0); }
+  100% { clip-path: inset(0 0 85% 0); }
+}
+
+@keyframes glitchBottom {
+  0% { clip-path: inset(85% 0 0 0); }
+  50% { clip-path: inset(45% 0 25% 0); }
+  100% { clip-path: inset(85% 0 0 0); }
+}
+
+@keyframes glitch-glow {
+  0%, 100% { text-shadow: 0 0 5px #0ff, 0 0 10px #0ff; }
+  50% { text-shadow: 0 0 20px #0ff, 0 0 30px #0ff; }
+}
+
+@keyframes glitch {
+  0% { text-shadow: 1px 0 red, -1px 0 blue; }
+  20% { text-shadow: -2px -1px red, 2px 1px blue; }
+  40% { text-shadow: 2px 1px red, -2px -1px blue; }
+  60% { text-shadow: 1px 0 red, -1px 0 blue; }
+  80% { text-shadow: 2px 2px red, -2px -2px blue; }
+  100% { text-shadow: 0 0 red, 0 0 blue; }
+}
+
+/* 💡 Glowing border */
+@keyframes pulse-glow {
+  0% {
+    box-shadow: 0 0 5px #00ffff33, 0 0 10px #00ffff66;
+  }
+  50% {
+    box-shadow: 0 0 15px #00ffffaa, 0 0 30px #00ffffcc;
+  }
+  100% {
+    box-shadow: 0 0 5px #00ffff33, 0 0 10px #00ffff66;
+  }
+}
+
+/* ------------- TAILWIND CUSTOM UTILITIES ------------- */
+@layer utilities {
+  .pulse-glow {
+    animation: pulse-glow 1.5s ease-in-out infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .shadow-glow {
+    box-shadow: 0 0 10px #00ffff33, 0 0 30px #00ffff99;
+  }
+
+  .glitch-text {
+    position: relative;
+    display: inline-block;
+    animation: glitch-glow 1s infinite;
+  }
+
+  .glitch-text::before,
+  .glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    z-index: -1;
+    color: #0ff;
+    pointer-events: none;
+  }
+
+  .glitch-text::before {
+    top: -2px;
+    text-shadow: 2px 0 red;
+    animation: glitchTop 1s infinite linear;
+  }
+
+  .glitch-text::after {
+    top: 2px;
+    text-shadow: -2px 0 blue;
+    animation: glitchBottom 1s infinite linear;
+  }
+
+  .group-hover\:glitch:hover {
+    animation: glitch 1s infinite;
+  }
+}
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin-slow {
+  animation: spin-slow 10s linear infinite;
+}
+.tilt-card:hover {
+  transform: perspective(1000px) rotateY(2deg) rotateX(2deg);
+  transition: all 0.3s ease;
+}
+/* Floating Particles */
+.particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: rgba(0, 255, 255, 0.5);
+  animation: float 10s infinite ease-in-out;
+  box-shadow: 0 0 6px #00ffff;
+  z-index: 0;
+}
+@keyframes float {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-50px) scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100px) scale(1);
+    opacity: 0;
+  }
+}
+.particle-1 { top: 80%; left: 20%; animation-delay: 0s; }
+.particle-2 { top: 90%; left: 40%; animation-delay: 2s; }
+.particle-3 { top: 85%; left: 60%; animation-delay: 4s; }
+.particle-4 { top: 75%; left: 80%; animation-delay: 6s; }
+.particle-5 { top: 95%; left: 10%; animation-delay: 8s; }
+
+
+/* ------------- PARTICLES (FLOATING) ------------- */
+.particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: rgba(0, 255, 255, 0.5);
+  animation: float 10s infinite ease-in-out;
+  box-shadow: 0 0 6px #00ffff;
+}
+
+.particle-1 { top: 80%; left: 20%; animation-delay: 0s; }
+.particle-2 { top: 90%; left: 40%; animation-delay: 2s; }
+.particle-3 { top: 85%; left: 60%; animation-delay: 4s; }
+.particle-4 { top: 75%; left: 80%; animation-delay: 6s; }
+.particle-5 { top: 95%; left: 10%; animation-delay: 8s; }
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #00ffff55;
+  border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+@keyframes scan {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+.animate-scan {
+  animation: scan 2.5s infinite;
+}
+
+@keyframes fade-in-up {
+  0% {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.animate-fade-in-up {
+  animation: fade-in-up 0.4s ease-out forwards;
+}
+
