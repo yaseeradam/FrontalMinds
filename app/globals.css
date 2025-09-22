@@ -1,11 +1,113 @@
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&display=swap');
 
 body {
   font-family: 'Orbitron', sans-serif;
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="%2300ffff" stroke-width="2"/><circle cx="10" cy="10" r="2" fill="%2300ffff"/></svg>'), auto;
 }
 
 .font-orbitron {
   font-family: 'Orbitron', sans-serif;
+}
+
+.font-mono {
+  font-family: 'Fira Code', monospace;
+}
+
+/* EASTER EGG: Hidden cursor trail */
+.cursor-trail {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  background: #00ffff;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.8;
+  animation: trail-fade 0.5s ease-out forwards;
+}
+
+@keyframes trail-fade {
+  to {
+    opacity: 0;
+    transform: scale(0);
+  }
+}
+
+/* EASTER EGG: Matrix rain effect */
+.matrix-rain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.1;
+}
+
+.matrix-char {
+  position: absolute;
+  color: #00ff00;
+  font-family: 'Fira Code', monospace;
+  font-size: 14px;
+  animation: matrix-fall linear infinite;
+}
+
+@keyframes matrix-fall {
+  0% {
+    transform: translateY(-100vh);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+/* EASTER EGG: Konami code activation */
+.konami-activated {
+  animation: rainbow-bg 2s linear infinite;
+}
+
+@keyframes rainbow-bg {
+  0% { background: linear-gradient(45deg, #ff0000, #ff7f00); }
+  16% { background: linear-gradient(45deg, #ff7f00, #ffff00); }
+  33% { background: linear-gradient(45deg, #ffff00, #00ff00); }
+  50% { background: linear-gradient(45deg, #00ff00, #0000ff); }
+  66% { background: linear-gradient(45deg, #0000ff, #4b0082); }
+  83% { background: linear-gradient(45deg, #4b0082, #9400d3); }
+  100% { background: linear-gradient(45deg, #9400d3, #ff0000); }
+}
+
+/* EASTER EGG: Secret hover zones */
+.secret-zone {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  opacity: 0;
+  cursor: crosshair;
+  transition: all 0.3s ease;
+}
+
+.secret-zone:hover {
+  opacity: 0.1;
+  background: radial-gradient(circle, #00ffff, transparent);
+  box-shadow: 0 0 20px #00ffff;
+}
+
+/* EASTER EGG: Glitch text on hover */
+.glitch-hover:hover {
+  animation: glitch-effect 0.3s infinite;
+}
+
+@keyframes glitch-effect {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); color: #ff0000; }
+  40% { transform: translate(2px, -2px); color: #00ff00; }
+  60% { transform: translate(-1px, 1px); color: #0000ff; }
+  80% { transform: translate(1px, -1px); color: #ffff00; }
+  100% { transform: translate(0); color: #00ffff; }
 }
 
 .glow-text {
@@ -369,4 +471,3 @@ body {
 .animate-fade-in-up {
   animation: fade-in-up 0.4s ease-out forwards;
 }
-

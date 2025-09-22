@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import Image from 'next/image'
 import Footer from '../components/Footer'
 import Navbar from '../components/Navbar'
+import ProtectedRoute from '../components/ProtectedRoute'
 import { useState } from 'react'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { Navigation, Pagination, Autoplay } from 'swiper/modules'
@@ -60,9 +61,10 @@ export default function AboutPage() {
   const [selectedMember, setSelectedMember] = useState(null)
 
   return (
-    <div className="bg-black text-cyan-100 font-sans relative overflow-hidden">
+    <ProtectedRoute>
+      <div className="bg-black text-cyan-100 font-sans relative overflow-hidden">
 
-      <Navbar />
+        <Navbar />
 
       {/* Floating Particles */}
       {[...Array(8)].map((_, i) => (
@@ -210,6 +212,7 @@ export default function AboutPage() {
 
       {/* Footer */}
       <Footer />
-    </div>
+      </div>
+    </ProtectedRoute>
   )
 }
